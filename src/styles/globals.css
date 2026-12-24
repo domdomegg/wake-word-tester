@@ -8,7 +8,8 @@
 	--muted: light-dark(#5e5e5e, #a5a5a5);
 	--line: light-dark(#e0e0e0, #353535);
 	--track: light-dark(#e4e4e4, #333);
-	--accent: light-dark(#007ea8, #37c8fd);
+	--accent: light-dark(#009ac7, #18bcf2);
+	--accent-text: light-dark(#007ea8, #37c8fd);
 	--on-accent: light-dark(#fff, #00222e);
 	--chosen: light-dark(#dff3fc, #002e3e);
 	--woke: light-dark(#beebc0, #053911);
@@ -24,6 +25,7 @@
 	--color-line: var(--line);
 	--color-track: var(--track);
 	--color-accent: var(--accent);
+	--color-accent-text: var(--accent-text);
 	--color-on-accent: var(--on-accent);
 	--color-chosen: var(--chosen);
 	--color-woke: var(--woke);
@@ -45,21 +47,20 @@
 }
 
 @layer components {
+	.card {
+		@apply rounded-xl border border-line bg-card;
+	}
+
 	.button {
-		@apply inline-flex items-center justify-center gap-3 min-h-14 px-8 rounded-full font-medium bg-accent text-on-accent disabled:opacity-50;
+		@apply inline-flex items-center justify-center gap-2 min-h-12 pl-5 pr-6 rounded-full font-medium bg-accent text-on-accent disabled:opacity-50;
 	}
 
 	.button-stop {
-		@apply inline-flex items-center justify-center gap-3 min-h-14 px-8 rounded-full font-medium border border-line bg-card;
-	}
-
-	.button-stop::before {
-		@apply size-3 rounded-full bg-[#e5243b] motion-safe:animate-pulse;
-		content: "";
+		@apply inline-flex items-center justify-center gap-2 min-h-12 pl-5 pr-6 rounded-full font-medium bg-chosen text-accent-text;
 	}
 
 	.link {
-		@apply text-accent underline underline-offset-4;
+		@apply text-accent-text underline underline-offset-4;
 	}
 
 	button.link {
@@ -67,6 +68,6 @@
 	}
 
 	.chip {
-		@apply min-h-11 px-4 text-base rounded-full border border-line text-muted aria-pressed:bg-chosen aria-pressed:border-transparent aria-pressed:text-ink;
+		@apply inline-flex items-center gap-2 min-h-10 px-4 text-base rounded-lg border border-line aria-pressed:pl-3 aria-pressed:bg-chosen aria-pressed:border-transparent;
 	}
 }

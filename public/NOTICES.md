@@ -8,6 +8,8 @@ Apache-2.0 (full text in [LICENSE-APACHE-2.0.txt](LICENSE-APACHE-2.0.txt)):
 - `models/domdomegg_nabu.tflite`, fine-tuned from the model above, from https://github.com/domdomegg/domdomegg-nabu
 - The other models in `models/`, by Kevin Ahrendt and ESPHome, from https://github.com/esphome/micro-wake-word-models
 - The TensorFlow Lite Micro audio frontend in `features.wasm`, as packaged in pymicro-features 2.0.2, from https://github.com/rhasspy/pymicro-features (compiled unchanged)
+- Roboto by Google (`roboto-400.woff2` and `roboto-500.woff2`), cut down to Latin characters, from https://github.com/googlefonts/roboto
+- Icons from Material Design Icons (`src/components/Icon.tsx`), from https://github.com/Templarian/MaterialDesign-JS
 
 BSD-3-Clause:
 

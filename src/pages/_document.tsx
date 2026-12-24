@@ -14,11 +14,15 @@ const contentSecurityPolicy = [
 	'base-uri \'none\'',
 ].join('; ');
 
+// Here rather than in the stylesheet, so the addresses are relative to the page
+const fonts = [400, 500].map((weight) => `@font-face{font-family:Roboto;font-weight:${weight};font-display:swap;src:url(roboto-${weight}.woff2) format('woff2')}`).join('');
+
 const Document = () => {
 	return (
 		<Html lang='en'>
 			<Head>
 				{process.env.NODE_ENV === 'production' && <meta httpEquiv='Content-Security-Policy' content={contentSecurityPolicy} />}
+				<style dangerouslySetInnerHTML={{__html: fonts}} />
 				<link rel='icon' href='data:,' />
 			</Head>
 			<body className='antialiased'>
