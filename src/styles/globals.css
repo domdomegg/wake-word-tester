@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+	color-scheme: light dark;
+	--page: light-dark(#fafafa, #111);
+	--card: light-dark(#fff, #1c1c1c);
+	--ink: light-dark(#141414, #e1e1e1);
+	--muted: light-dark(#5e5e5e, #a5a5a5);
+	--line: light-dark(#e0e0e0, #353535);
+	--track: light-dark(#e4e4e4, #333);
+	--accent: light-dark(#007ea8, #37c8fd);
+	--on-accent: light-dark(#fff, #00222e);
+	--chosen: light-dark(#dff3fc, #002e3e);
+	--woke: light-dark(#beebc0, #053911);
+	--problem: light-dark(#fde2e0, #4a1512);
+}
+
+@theme inline {
+	--font-sans: Roboto, ui-sans-serif, system-ui, sans-serif;
+	--color-page: var(--page);
+	--color-card: var(--card);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-track: var(--track);
+	--color-accent: var(--accent);
+	--color-on-accent: var(--on-accent);
+	--color-chosen: var(--chosen);
+	--color-woke: var(--woke);
+	--color-problem: var(--problem);
+}
+
+@layer base {
+	body {
+		@apply bg-page text-ink text-lg;
+	}
+
+	button {
+		@apply cursor-pointer disabled:cursor-default;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-accent;
+	}
+}
+
+@layer components {
+	.button {
+		@apply min-h-12 px-6 rounded-full font-medium bg-accent text-on-accent disabled:opacity-50;
+	}
+
+	.button-quiet {
+		@apply min-h-12 px-4 rounded-full font-medium text-accent;
+	}
+
+	.link {
+		@apply text-accent underline;
+	}
+
+	button.link {
+		@apply min-h-11 text-base;
+	}
+
+	.chip {
+		@apply min-h-11 px-4 text-base rounded-full border border-line aria-pressed:bg-chosen aria-pressed:border-accent aria-pressed:text-accent;
+	}
+
+	.listening {
+		@apply inline-flex items-center gap-2 min-h-12 px-5 rounded-full font-medium bg-[#c8102e] text-white;
+	}
+
+	.listening::before {
+		@apply size-3 rounded-full bg-current motion-safe:animate-pulse;
+		content: "";
+	}
+}
