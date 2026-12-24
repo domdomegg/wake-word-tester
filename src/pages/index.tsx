@@ -45,10 +45,10 @@ const Home = () => {
 				<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
 			</Head>
 			<header className='h-14 px-4 flex items-center justify-between gap-4 bg-card border-b border-line'>
-				<span className='text-xl truncate'>{t('title')}</span>
+				<span className='text-lg sm:text-xl leading-tight'>{t('title')}</span>
 				<select
 					aria-label={t('language')}
-					className='min-h-11 max-w-[45%] px-2 rounded-lg text-base bg-card'
+					className='min-h-11 max-w-[45%] field-sizing-content px-2 rounded-lg text-base bg-card'
 					value={language}
 					onChange={(event) => {
 						setLanguage(event.target.value);
