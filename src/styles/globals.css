@@ -46,15 +46,20 @@
 
 @layer components {
 	.button {
-		@apply min-h-12 px-6 rounded-full font-medium bg-accent text-on-accent disabled:opacity-50;
+		@apply inline-flex items-center justify-center gap-3 min-h-14 px-8 rounded-full font-medium bg-accent text-on-accent disabled:opacity-50;
 	}
 
-	.button-quiet {
-		@apply min-h-12 px-4 rounded-full font-medium text-accent;
+	.button-stop {
+		@apply inline-flex items-center justify-center gap-3 min-h-14 px-8 rounded-full font-medium border border-line bg-card;
+	}
+
+	.button-stop::before {
+		@apply size-3 rounded-full bg-[#e5243b] motion-safe:animate-pulse;
+		content: "";
 	}
 
 	.link {
-		@apply text-accent underline;
+		@apply text-accent underline underline-offset-4;
 	}
 
 	button.link {
@@ -62,15 +67,6 @@
 	}
 
 	.chip {
-		@apply min-h-11 px-4 text-base rounded-full border border-line aria-pressed:bg-chosen aria-pressed:border-accent aria-pressed:text-accent;
-	}
-
-	.listening {
-		@apply inline-flex items-center gap-2 min-h-12 px-5 rounded-full font-medium bg-[#c8102e] text-white;
-	}
-
-	.listening::before {
-		@apply size-3 rounded-full bg-current motion-safe:animate-pulse;
-		content: "";
+		@apply min-h-11 px-4 text-base rounded-full border border-line text-muted aria-pressed:bg-chosen aria-pressed:border-transparent aria-pressed:text-ink;
 	}
 }

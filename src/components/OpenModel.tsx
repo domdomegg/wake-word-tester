@@ -18,8 +18,11 @@ export const OpenModel = ({onOpen, t}: Props) => {
 
 	return (
 		<>
-			<button type='button' className='link justify-self-start' onClick={() => input.current?.click()}>{t('open')}</button>
-			<p className='text-base text-muted'>{t('openHelp')}</p>
+			<p className='text-base text-muted'>
+				<button type='button' className='link' onClick={() => input.current?.click()}>{t('open')}</button>
+				<br />
+				{t('openHelp')}
+			</p>
 			<div role='status' className='grid gap-2 empty:hidden'>
 				{problems.map(({file, problem}) => (
 					<Notice key={file} tone='error'>{t('cantOpen', {file})} {t(problem.key)}</Notice>

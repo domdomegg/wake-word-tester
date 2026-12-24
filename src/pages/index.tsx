@@ -1,13 +1,16 @@
 import Head from 'next/head';
 import {useEffect, useMemo, useState} from 'react';
-import {Card} from '../components/Card';
-import {ModelMeter} from '../components/ModelMeter';
+import {ModelTile} from '../components/ModelTile';
 import {Notice} from '../components/Notice';
 import {OpenModel} from '../components/OpenModel';
 import {createTranslate, languageOptions, pickLanguage} from '../i18n';
 import {phrases} from '../i18n/phrases';
-import {translations} from '../i18n/translations';
-import {type Model, useListener} from '../lib/useListener';
+import {type TextKey, translations} from '../i18n/translations';
+import {type Model, type Status, useListener} from '../lib/useListener';
+
+const statusText: Record<Status, TextKey> = {
+	loading: 'local', ready: 'local', starting: 'micAsk', listening: 'listening',
+};
 
 const Home = () => {
 	const [language, setLanguage] = useState('en');
@@ -40,49 +43,45 @@ const Home = () => {
 				<meta name='description' content='Try wake words for Home Assistant in your browser, and see which one hears you best.' />
 				<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
 			</Head>
-			<header className='h-14 px-4 flex items-center text-xl bg-card border-b border-line'>{t('title')}</header>
-			<main className='max-w-2xl mx-auto p-4 pb-12 grid grid-cols-[minmax(0,1fr)] gap-4'>
-				<Card>
-					<div className='flex justify-between items-center gap-3 text-muted'>
-						<span>{t('say')}</span>
-						<select
-							aria-label={t('language')}
-							className='min-h-11 max-w-[60%] px-3 text-base text-ink bg-card border border-line rounded-md'
-							value={language}
-							onChange={(event) => {
-								setLanguage(event.target.value);
-							}}
-						>
-							{languages.map(({code, name}) => <option key={code} value={code}>{name}</option>)}
-						</select>
+			<header className='h-16 px-4 sm:px-6 flex items-center justify-between gap-4 text-base text-muted'>
+				<span>{t('title')}</span>
+				<select
+					aria-label={t('language')}
+					className='min-h-11 max-w-[50%] px-2 rounded-md bg-page'
+					value={language}
+					onChange={(event) => {
+						setLanguage(event.target.value);
+					}}
+				>
+					{languages.map(({code, name}) => <option key={code} value={code}>{name}</option>)}
+				</select>
+			</header>
+			<main className='max-w-3xl mx-auto px-4 pt-6 sm:pt-12 pb-16 grid grid-cols-[minmax(0,1fr)] gap-12'>
+				<section className='grid grid-cols-[minmax(0,1fr)] justify-items-center gap-6 text-center'>
+					<div className='grid gap-3'>
+						<p className='text-xl text-muted'>{t('say')}</p>
+						<h1 className={`grid gap-2 font-medium leading-tight tracking-tight text-balance ${wakeWords.length > 1 ? 'text-3xl sm:text-4xl' : 'text-[40px] sm:text-6xl'}`}>
+							{(wakeWords.length ? wakeWords : ['Okay Nabu']).map((wakeWord) => (
+								<span key={wakeWord}>“<bdi>{wakeWord}, </bdi><bdi lang={language}>{phrases[language]}</bdi>”</span>
+							))}
+						</h1>
 					</div>
-					<h1 className={`grid gap-2 leading-tight ${wakeWords.length > 1 ? 'text-2xl' : 'text-3xl sm:text-[44px]'}`}>
-						{(wakeWords.length ? wakeWords : ['Okay Nabu']).map((wakeWord) => (
-							<span key={wakeWord}>“<bdi>{wakeWord}, </bdi><bdi lang={language}>{phrases[language]}</bdi>”</span>
-						))}
-					</h1>
-					<p className='text-base text-muted'>{t('local')}</p>
-					<div className='flex flex-wrap items-center gap-3'>
-						{status === 'listening'
-							? (
-								<>
-									<span className='listening'>{t('listening')}</span>
-									<button type='button' className='button-quiet' onClick={stop}>{t('stop')}</button>
-								</>
-							)
-							: <button type='button' className='button' disabled={status !== 'ready'} onClick={start}>{t('start')}</button>}
-						{(status === 'listening' || models.some(({count}) => count > 0)) && <button type='button' className='link' onClick={resetCounts}>{t('reset')}</button>}
+					{status === 'listening'
+						? <button type='button' className='button-stop' onClick={stop}>{t('stop')}</button>
+						: <button type='button' className='button' disabled={status !== 'ready'} onClick={start}>{t('start')}</button>}
+					<div role='status' className='text-base text-muted'>
+						{problem ? <Notice tone='error'>{t(problem)}</Notice> : <p>{t(statusText[status])}</p>}
 					</div>
-					<div role='status' className='empty:hidden'>
-						{status === 'starting' && <Notice tone='info'>{t('micAsk')}</Notice>}
-						{problem && <Notice tone='error'>{t(problem)}</Notice>}
-					</div>
-					<ul className='grid gap-3'>
-						{selected.map((model) => <ModelMeter key={model.id} model={model} name={nameOf(model)} t={t} />)}
+				</section>
+				<section className='grid grid-cols-[minmax(0,1fr)] gap-2 -mb-6'>
+					<ul className={`grid gap-3 sm:gap-4 ${selected.length > 1 ? 'grid-cols-2' : ''}`}>
+						{selected.map((model) => <ModelTile key={model.id} model={model} name={nameOf(model)} t={t} />)}
 					</ul>
 					<p role='status' className='sr-only'>{latest && `${nameOf(latest)}: ${t('woke')} ${latest.count}`}</p>
-				</Card>
-				<Card title={t('choose')}>
+					<button type='button' className={`link justify-self-center ${models.some(({count}) => count > 0) ? '' : 'invisible'}`} onClick={resetCounts}>{t('reset')}</button>
+				</section>
+				<section className='grid gap-4'>
+					<h2 className='text-xl font-medium'>{t('choose')}</h2>
 					<div className='flex flex-wrap gap-2'>
 						{models.map((model) => (
 							<button
@@ -99,11 +98,11 @@ const Home = () => {
 						))}
 					</div>
 					<OpenModel onOpen={add} t={t} />
-				</Card>
-				<Card title={t('home')}>
+				</section>
+				<footer className='pt-6 border-t border-line grid gap-2 text-base text-muted'>
 					<p>{beforeLink}<a className='link' href='https://github.com/domdomegg/wake-word-library'>Wake word library</a>{afterLink}</p>
-					<p className='text-base text-muted'>{t('guide')}</p>
-				</Card>
+					<p>{t('guide')}</p>
+				</footer>
 			</main>
 		</>
 	);

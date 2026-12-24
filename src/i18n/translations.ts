@@ -1,7 +1,7 @@
 /** The page's own words. `{x}` is filled in. Languages that aren't here get English. */
 export const en = {
 	title: 'Wake word tester',
-	say: 'Say this',
+	say: 'From across the room, say',
 	language: 'Language',
 	start: 'Start listening',
 	stop: 'Stop',
@@ -45,7 +45,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	en,
 	de: {
 		title: 'Aktivierungswort-Tester',
-		say: 'Sag das',
+		say: 'Sag von der anderen Seite des Raums',
 		language: 'Sprache',
 		start: 'Zuhören starten',
 		stop: 'Stopp',
@@ -84,7 +84,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	fr: {
 		title: 'Testeur de mots d’activation',
-		say: 'Dites ceci',
+		say: 'De l’autre bout de la pièce, dites',
 		language: 'Langue',
 		start: 'Commencer l’écoute',
 		stop: 'Arrêter',
@@ -123,7 +123,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	es: {
 		title: 'Probador de palabras de activación',
-		say: 'Di esto',
+		say: 'Desde el otro lado de la habitación, di',
 		language: 'Idioma',
 		start: 'Empezar a escuchar',
 		stop: 'Parar',
@@ -162,7 +162,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	it: {
 		title: 'Prova delle parole di attivazione',
-		say: 'Di’ questo',
+		say: 'Dall’altra parte della stanza, di’',
 		language: 'Lingua',
 		start: 'Inizia ad ascoltare',
 		stop: 'Ferma',
@@ -201,7 +201,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	nl: {
 		title: 'Activeringswoordtester',
-		say: 'Zeg dit',
+		say: 'Zeg vanaf de andere kant van de kamer',
 		language: 'Taal',
 		start: 'Begin met luisteren',
 		stop: 'Stop',
@@ -240,7 +240,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	pt: {
 		title: 'Teste de palavras de ativação',
-		say: 'Diga isto',
+		say: 'Do outro lado da sala, diga',
 		language: 'Idioma',
 		start: 'Começar a ouvir',
 		stop: 'Parar',
@@ -279,7 +279,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	pl: {
 		title: 'Tester słów aktywujących',
-		say: 'Powiedz to',
+		say: 'Z drugiego końca pokoju powiedz',
 		language: 'Język',
 		start: 'Zacznij słuchać',
 		stop: 'Zatrzymaj',
@@ -318,7 +318,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	sv: {
 		title: 'Testa aktiveringsord',
-		say: 'Säg det här',
+		say: 'Säg från andra sidan rummet',
 		language: 'Språk',
 		start: 'Börja lyssna',
 		stop: 'Stoppa',
@@ -357,7 +357,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	ru: {
 		title: 'Проверка слов активации',
-		say: 'Скажите это',
+		say: 'Скажите с другого конца комнаты',
 		language: 'Язык',
 		start: 'Начать слушать',
 		stop: 'Остановить',
@@ -396,7 +396,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	'zh-Hans': {
 		title: '唤醒词测试',
-		say: '请说',
+		say: '在房间另一头说',
 		language: '语言',
 		start: '开始聆听',
 		stop: '停止',
@@ -435,7 +435,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	ja: {
 		title: 'ウェイクワードテスター',
-		say: 'こう言ってください',
+		say: '部屋の反対側から言ってください',
 		language: '言語',
 		start: '聞き取りを開始',
 		stop: '停止',
@@ -474,7 +474,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	cs: {
 		title: 'Test probouzecích slov',
-		say: 'Řekněte',
+		say: 'Z druhého konce místnosti řekněte',
 		language: 'Jazyk',
 		start: 'Začít poslouchat',
 		stop: 'Zastavit',
@@ -513,7 +513,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	da: {
 		title: 'Test af vækkeord',
-		say: 'Sig dette',
+		say: 'Sig fra den anden ende af rummet',
 		language: 'Sprog',
 		start: 'Begynd at lytte',
 		stop: 'Stop',
@@ -552,7 +552,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	nb: {
 		title: 'Test av vekkeord',
-		say: 'Si dette',
+		say: 'Si fra andre siden av rommet',
 		language: 'Språk',
 		start: 'Begynn å lytte',
 		stop: 'Stopp',
@@ -591,7 +591,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	ro: {
 		title: 'Test pentru cuvinte de activare',
-		say: 'Spune asta',
+		say: 'Din celălalt capăt al camerei, spune',
 		language: 'Limbă',
 		start: 'Începe ascultarea',
 		stop: 'Oprește',
@@ -630,7 +630,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	uk: {
 		title: 'Перевірка слів активації',
-		say: 'Скажіть це',
+		say: 'Скажіть з іншого кінця кімнати',
 		language: 'Мова',
 		start: 'Почати слухати',
 		stop: 'Зупинити',
@@ -669,7 +669,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	hu: {
 		title: 'Ébresztőszó-teszt',
-		say: 'Mondd ezt',
+		say: 'Mondd a szoba túlsó végéből',
 		language: 'Nyelv',
 		start: 'Hallgatás indítása',
 		stop: 'Leállítás',
@@ -708,7 +708,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	fi: {
 		title: 'Herätyssanojen testi',
-		say: 'Sano näin',
+		say: 'Sano huoneen toiselta puolelta',
 		language: 'Kieli',
 		start: 'Aloita kuuntelu',
 		stop: 'Lopeta',
@@ -747,7 +747,7 @@ export const translations: Record<string, Record<TextKey, string>> = {
 	},
 	hi: {
 		title: 'वेक वर्ड टेस्टर',
-		say: 'यह बोलें',
+		say: 'कमरे के दूसरे कोने से बोलें',
 		language: 'भाषा',
 		start: 'सुनना शुरू करें',
 		stop: 'रोकें',
